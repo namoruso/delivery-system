@@ -145,23 +145,56 @@ Before you begin, ensure you have the following installed:
 
 ### Backend Configuration
 
-1. Create a `.env` file in the `backend` directory:
+1. Create a `.env` file in the `backend` directory by copying the example:
 
-   ```env
-   MONGODB_URI=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret_key
-   STRIPE_SECRET_KEY=your_stripe_secret_key
-   PORT=4000
+   ```bash
+   cd backend
+   cp .env.example .env
    ```
 
-2. Replace the placeholder values:
-   - `MONGODB_URI`: Your MongoDB connection string
-   - `JWT_SECRET`: A secure random string for JWT signing
-   - `STRIPE_SECRET_KEY`: Your Stripe API secret key (if using payments)
+2. Edit the `.env` file and fill in your actual values:
 
-### Frontend & Admin Configuration
+   ```env
+   MONGODB_URI=mongodb+srv://your-username:your-password@your-cluster.mongodb.net/delivery-system
+   JWT_SECRET=your-secure-random-secret-key
+   PORT=4000
+   NODE_ENV=development
+   ```
 
-Update the API base URL in your frontend and admin applications to point to your backend server (default: `http://localhost:4000`).
+3. **Generate a secure JWT secret**:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+> [!IMPORTANT] > **Never commit your `.env` file to version control!** The `.env.example` file is provided as a template.
+
+### Frontend Configuration
+
+1. Create a `.env.local` file in the `frontend` directory:
+
+   ```bash
+   cd frontend
+   cp .env.example .env.local
+   ```
+
+2. Edit `.env.local` if needed (default points to localhost:4000):
+   ```env
+   VITE_API_URL=http://localhost:4000
+   ```
+
+### Admin Panel Configuration
+
+1. Create a `.env.local` file in the `admin` directory:
+
+   ```bash
+   cd admin
+   cp .env.example .env.local
+   ```
+
+2. Edit `.env.local` if needed (default points to localhost:4000):
+   ```env
+   VITE_API_URL=http://localhost:4000
+   ```
 
 ## 🏃 Running the Application
 
@@ -247,6 +280,27 @@ Contributions are welcome! Please follow these steps:
 4. Push to the branch (`git push origin feature/YourFeature`)
 5. Open a Pull Request
 
+## 🔒 Security
+
+This project implements several security best practices:
+
+- ✅ Environment variables for sensitive data
+- ✅ Password hashing with bcrypt
+- ✅ JWT authentication with token expiration
+- ✅ Input validation and sanitization
+- ✅ File upload restrictions (type and size limits)
+- ✅ Proper HTTP status codes
+- ✅ Protected API endpoints
+
+For more information, see [SECURITY.md](SECURITY.md).
+
+> [!CAUTION]
+> If you accidentally committed sensitive data (like database credentials) to Git, you must:
+>
+> 1. Rotate all exposed credentials immediately
+> 2. Remove the sensitive data from Git history using tools like BFG Repo-Cleaner
+> 3. Review who had access during the exposure period
+
 ## 📄 License
 
 This project is licensed under the ISC License.
@@ -257,4 +311,4 @@ Created with ❤️ by Nick
 
 ---
 
-**Note**: Make sure to update the MongoDB connection string and other sensitive information in the `.env` file before running the application.
+**Note**: Make sure to set up your `.env` files using the provided `.env.example` templates before running the application. Never commit `.env` files to version control.

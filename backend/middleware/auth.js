@@ -3,15 +3,18 @@ import jwt from 'jsonwebtoken'
 const authMiddleware = async (req,res,next) => {
     const {token} = req.headers;
     if (!token) {
-        return res.json({success:false,message:"Inicio de sesión no autorizado de nuevo"})
+        return res.status(401).json({success:false,message:"No autorizado - Token requerido"})
     }
     try {
         const token_decode = jwt.verify(token,process.env.JWT_SECRET);
         req.body.userId = token_decode.id;
         next();
     } catch (error) {
-        console.log(error);
-        res.json({success:false,message:"Error"})
+        console.error("Error en autenticación:", error.message);
+        if (error.name === 'TokenExpiredError') {
+            return res.status(401).json({success:false,message:"Token expirado"})
+        }
+        res.status(401).json({success:false,message:"Token inválido"})
     }
 }
 
